@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Ospedale Psichiatrico – Archivio Clinico</title>
+
+    <style>
+        body {
+            font-family: "Georgia", "Times New Roman", serif;
+            background-color: #e7e2d4;
+            color: #2b2b2b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 4em auto;
+            background-color: #f6f3ea;
+            padding: 3em;
+            border: 1px solid #8a7f6a;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h1, h2, h3 {
+            color: #4a5a42;
+        }
+
+        input {
+            padding: 0.5em;
+            margin: 0.5em;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 0.5em 1em;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .error {
+            color: darkred;
+            font-style: italic;
+            margin-top: 0.5em;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .dossier {
+            border: 1px solid #8a7f6a;
+            padding: 1.5em;
+            margin-bottom: 1.5em;
+            background-color: #f0ede4;
+        }
+
+        .restricted {
+            background-color: #e6e1d3;
+            border: 2px dashed #6b2f2f;
+        }
+
+        footer {
+            margin-top: 3em;
+            padding-top: 1em;
+            border-top: 2px solid #6b7a5a;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Ospedale Psichiatrico</h1>
+    <p>Archivio clinico riservato.</p>
+
+    <!-- LOGIN PRINCIPALE -->
+    <div id="login">
+        <input type="text" id="medico" placeholder="Nome medico">
+        <input type="password" id="password" placeholder="Password">
+        <br>
+        <button onclick="accedi()">Accedi</button>
+        <div id="loginError" class="error"></div>
+    </div>
+
+    <!-- ARCHIVIO -->
+    <div id="archivio" class="hidden">
+
+        <h2>Archivio Pazienti</h2>
+
+        <input type="text" id="searchInput" placeholder="Cerca paziente">
+        <button onclick="cerca()">Cerca</button>
+        <div id="searchError" class="error"></div>
+
+        <div id="risultati"></div>
+
+        <h2>Personale Medico</h2>
+
+        <div class="dossier">
+            <h3>Adriano dalla Fossa</h3>
+            <p>
+                Psichiatra certificato.  
+                Responsabile clinico di reparto.
+            </p>
+        </div>
+
+        <!-- DOSSIER PROTETTO -->
+        <div class="dossier restricted">
+            <h3>Fabio Verdi</h3>
+            <p>
+                Fascicolo classificato.<br>
+                Accesso soggetto a ulteriore autorizzazione.
+            </p>
+
+            <input type="password" id="verdiPassword" placeholder="Password fascicolo">
+            <button onclick="sbloccaVerdi()">Accedi al dossier</button>
+            <div id="verdiError" class="error"></div>
+
+            <div id="verdiDossier" class="hidden">
+                <p>
+                    Fabio Verdi ha condotto sperimentazioni cliniche
+                    non autorizzate su pazienti interni.
+                </p>
+                <p>
+                    I test hanno incluso procedure sperimentali su esseri umani.
+                    Sono stati registrati <strong>decessi</strong> durante il periodo
+                    di attività.
+                </p>
+                <p>
+                    La documentazione risulta <strong>parzialmente mancante</strong>.
+                    Le indagini interne sono state archiviate.
+                    Il caso è stato insabbiato.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Consultazione tracciata – archivio interno.</p>
+    </footer>
+
+</div>
+
+<script>
+    const pazienti = [
+        { nome: "Ubaldo Medio", testo: "Ubaldo Medio – disturbo delirante della personalità. Scomparso sotto circostanze misteriose. Possibile assunzione di identità alternativa." },
+        { nome: "Alberto degli Alberti", testo: "Alberto degli Alberti – ricovero breve per traumi post-bellici. Dimesso dopo alcune settimane." },
+        { nome: "Vincenzo Fosco", testo: "Vincenzo Fosco – gravi problemi di aggressività. Scomparso insieme a Ubaldo Medio." }
+    ];
+
+    function accedi() {
+        const medico = document.getElementById("medico").value;
+        const password = document.getElementById("password").value;
+        const errore = document.getElementById("loginError");
+
+        if (medico === "Adriano dalla Fossa" && password === "Clara") {
+            document.getElementById("login").style.display = "none";
+            document.getElementById("archivio").classList.remove("hidden");
+        } else if (medico === "Adriano dalla Fossa") {
+            errore.textContent = "Indizio: ciò che ami di più";
+        } else {
+            errore.textContent = "Accesso negato.";
+        }
+    }
+
+    function cerca() {
+        const query = document.getElementById("searchInput").value.toLowerCase();
+        const risultati = document.getElementById("risultati");
+        const errore = document.getElementById("searchError");
+
+        risultati.innerHTML = "";
+        errore.textContent = "";
+
+        const trovato = pazienti.find(p => p.nome.toLowerCase() === query);
+
+        if (trovato) {
+            risultati.innerHTML = `<div class="dossier"><p>${trovato.testo}</p></div>`;
+        } else {
+            errore.textContent = "Nessun dossier trovato.";
+        }
+    }
+
+    function sbloccaVerdi() {
+        const pass = document.getElementById("verdiPassword").value;
+        const errore = document.getElementById("verdiError");
+
+        if (pass === "scarabeo") {
+            document.getElementById("verdiDossier").classList.remove("hidden");
+            errore.textContent = "";
+        } else {
+            errore.textContent = "Accesso al fascicolo negato.";
+        }
+    }
+</script>
+
+</body>
+</html>
