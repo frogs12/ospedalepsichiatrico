@@ -99,7 +99,7 @@
         <h2>Personale Medico</h2>
 
         <div class="dossier">
-            <h3>Adriano dalla Fossa</h3>
+            <h3>Gregorio Pomodoro </h3>
             <p>
                 Psichiatra certificato.  
                 Responsabile clinico di reparto.
@@ -108,7 +108,7 @@
 
         <!-- DOSSIER PROTETTO -->
         <div class="dossier restricted">
-            <h3>Fabio Verdi</h3>
+            <h3>Camillo Cotti</h3>
             <p>
                 Fascicolo classificato.<br>
                 Accesso soggetto a ulteriore autorizzazione.
@@ -146,9 +146,9 @@
 
 <script>
     const pazienti = [
-        { nome: "Ubaldo Medio", testo: "Ubaldo Medio – disturbo delirante della personalità. Scomparso sotto circostanze misteriose. Possibile assunzione di identità alternativa." },
-        { nome: "Alberto degli Alberti", testo: "Alberto degli Alberti – ricovero breve per traumi post-bellici. Esaurimento nervoso. Dimesso dopo alcune settimane." },
-        { nome: "Vincenzo Fosco", testo: "Vincenzo Fosco – gravi problemi di aggressività. Sogetto molto pericoloso. Scomparso insieme a Ubaldo Medio." }
+        { nome: "Danilo Trotto", testo: "Danilo Trotto – disturbo delirante della personalità. Scomparso sotto circostanze misteriose. Possibile assunzione di identità alternativa." },
+        { nome: "Alberto degli alberti", testo: "Alberto degli Alberti – ricovero breve per traumi post-bellici. Esaurimento nervoso. Dimesso dopo alcune settimane." },
+        { nome: "Celestino Pecco", testo: "Celestino Pecco – gravi problemi di aggressività. Si sono verifiati vari episodi di violenza e frequenti attacchi d'ira. Sogetto molto pericoloso. Scomparso insieme a Danilo Trotto dopo un blackout." }
     ];
 
     function accedi() {
@@ -159,7 +159,7 @@
         if (medico === "Adriano dalla Fossa" && password === "Clara") {
             document.getElementById("login").style.display = "none";
             document.getElementById("archivio").classList.remove("hidden");
-        } else if (medico === "Adriano dalla Fossa") {
+        } else if (medico === "Gregorio Pomodoro") {
             errore.textContent = "Indizio: ciò che ami di più";
         } else {
             errore.textContent = "Accesso negato.";
@@ -198,4 +198,5 @@
 
 </body>
 </html>
+
 
